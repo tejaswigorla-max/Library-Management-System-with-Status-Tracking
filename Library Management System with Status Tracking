@@ -1,0 +1,118 @@
+books = {}
+
+# Add Book
+def add_book():
+    book_id = int(input("Enter Book ID: "))
+    title = input("Enter Book Title: ")
+    author = input("Enter Author Name: ")
+    quantity = int(input("Enter number of copies: "))
+
+    if book_id in books:
+        print("Book ID already exists!")
+    else:
+        books[book_id] = {
+            "title": title,
+            "author": author,
+            "quantity": quantity,
+            "issued_count": 0
+        }
+        print("Book added successfully!")
+
+# Display Books
+def display_books():
+    if not books:
+        print("No books available.")
+        return
+
+    print("\n===== Library Books =====")
+    for book_id, details in books.items():
+        available = details["quantity"] - details["issued_count"]
+
+        print(f"""
+ID: {book_id}
+Title: {details['title']}
+Author: {details['author']}
+Total Copies: {details['quantity']}
+Available Copies: {available}
+Issued Copies: {details['issued_count']}
+---------------------------""")
+
+# Issue Book
+def issue_book():
+    book_id = int(input("Enter Book ID to issue: "))
+
+    if book_id in books:
+        available = books[book_id]["quantity"] - books[book_id]["issued_count"]
+
+        if available > 0:
+            name = input("Enter student name: ")
+            books[book_id]["issued_count"] += 1
+            print(f"Book issued successfully to {name}!")
+        else:
+            print("No copies available!")
+    else:
+        print("Book ID not found!")
+
+# Return Book
+def return_book():
+    book_id = int(input("Enter Book ID to return: "))
+
+    if book_id in books:
+        if books[book_id]["issued_count"] > 0:
+            books[book_id]["issued_count"] -= 1
+            print("Book returned successfully!")
+        else:
+            print("No copies were issued!")
+    else:
+        print("Book ID not found!")
+
+# Search Book
+def search_book():
+    title = input("Enter book title to search: ")
+    found = False
+
+    for book_id, details in books.items():
+        if details["title"].lower() == title.lower():
+            available = details["quantity"] - details["issued_count"]
+
+            print(f"""
+Book Found!
+ID: {book_id}
+Title: {details['title']}
+Author: {details['author']}
+Total Copies: {details['quantity']}
+Available Copies: {available}
+Issued Copies: {details['issued_count']}
+---------------------------""")
+            found = True
+
+    if not found:
+        print("Book not found!")
+
+# Main Menu
+while True:
+    print("\n===== Library Management System =====")
+    print("1. Add Book")
+    print("2. Display Books")
+    print("3. Issue Book")
+    print("4. Return Book")
+    print("5. Search Book")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_book()
+    elif choice == "2":
+        display_books()
+    elif choice == "3":
+        issue_book()
+    elif choice == "4":
+        return_book()
+    elif choice == "5":
+        search_book()
+    elif choice == "6":
+        print("Exiting program...")
+        break
+    else:
+        print("Invalid choice! Try again.")
